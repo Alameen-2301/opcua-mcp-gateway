@@ -1,0 +1,30 @@
+[project]
+name = "opcua-mcp-gateway"
+version = "1.0.0"
+description = "MCP server exposing OPC UA industrial data to LLM agents: browse, read, write, call methods, subscribe."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Al Ameen Abdul Aleem" }]
+keywords = ["opcua", "mcp", "llm", "agents", "industrial", "model-context-protocol"]
+dependencies = [
+    "asyncua>=2.0",
+    "mcp>=1.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+opcua-mcp = "opcua_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
