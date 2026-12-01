@@ -16,12 +16,11 @@ from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 
-from . import __version__
 from .gateway import GatewayError, OpcUaGateway
 
 logger = logging.getLogger(__name__)
 
-mcp = FastMCP("opcua-mcp-gateway", version=__version__)
+mcp = FastMCP("opcua-mcp-gateway")
 
 #: Single gateway instance shared by all tools; holds connections and subscriptions.
 _gateway = OpcUaGateway()
